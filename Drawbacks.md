@@ -1,0 +1,3 @@
+Lombok generates code during compilation time, either with javac and the eclispe compiler. When used with eclipse the generated code will not appear in your source code, thus it doesn't pollute your working copy and SCM, but the outlines and eclispe auto-completion will show it. You can press Ctrl-Shift-G (show usages) on the generated fields.
+
+**Refactoring** however will not properly work. If you refactor a field or method, the generated property a method literals will simply be renamed, and thus will cause some compilation errors. This is however still a better case than using JSF EL or HQL queries that might not be properly refactored by your IDE of choice. This way you at least get a compilation error is something is not right.
