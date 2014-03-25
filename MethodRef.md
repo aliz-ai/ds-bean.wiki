@@ -46,3 +46,5 @@ All you have to implement is a click method (that can be statically imported) th
 You can also wrap GWT AsyncCallbacks to implement a kind of Future or Promise pattern.
 
 This way your UI code can be much easier to read.
+
+As these event wrappers are easy to implement, they are not included in the ds-bean package so that it doesn't have references on specific UI frameworks. On popular need, we of course can however create ds-bean-swing, ds-bean-gwt packages, if you're willing to contribute ;)
