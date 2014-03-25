@@ -21,3 +21,28 @@ Will generate:
     public static final ClassMethodReference1<SomeClass, String, Integer> __someMethod = ...;
     public final ObjectMethodReference1<SomeClass, String, Integer> _someMethod = __someMethod.on(this);
 ```
+
+##Event binding
+As neither lambdas, neither delegates or events were present prior to Java 8, UI development had a lot of inconveniences as compared to C# or even Javascript in some aspects.
+
+When using AWT/Swing or GWT, you can simplify using listeners, for example:
+```java
+    button.addClickHandler(click(this._save));
+    // or better
+    button.addClickHandler(click(presenter._save));
+```
+All you have to implement is a click method (that can be statically imported) that wraps the method reference to the event listener interface you use (this case is automatically coverred in Java 8, but we can't achieve this ease with code generation).
+
+```java
+	public static ClickHandler click(final ObjectMethodReference0<?, ?> methodRef) {
+		return new ClickHandler() {
+			@Override
+			public void onClick(ClickEvent event) {
+				methodRef.invoke();
+			}
+		};
+	}
+```
+You can also wrap GWT AsyncCallbacks to implement a kind of Future or Promise pattern.
+
+This way your UI code can be much easier to read.
