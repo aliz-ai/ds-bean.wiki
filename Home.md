@@ -5,3 +5,5 @@ The ds-bean project, along with lombok-ds extensions, provides specific tooling 
 * [Bindings](https://github.com/Doctusoft/ds-bean/wiki/Bindings) are based on the Attributes tooling. They can be used in GWT for example to better implement an MVP architecture, or to create type-safe value binding for JSF views created from Java code. Bindings also provide the basis of a model synchronization framework that is going to be released publicly later.
 
 Building with this kind of code generation can make your code a lot easier to read and maintain, there are some slight [Drawbacks](https://github.com/Doctusoft/ds-bean/wiki/Drawbacks) though.
+
+[Release Notes](https://github.com/Doctusoft/ds-bean/wiki/ReleaseNotes)
