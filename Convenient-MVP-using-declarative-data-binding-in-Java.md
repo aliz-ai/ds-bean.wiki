@@ -36,3 +36,6 @@ public void buttonClicked() {
 ```
 
 The tooling to automatically generate property and method literals does not rely on reflection, so it can be used with GWT.
+
+# More Examples
+A more complex example is available in the project [mvp-example](https://github.com/Doctusoft/gwt-light/tree/master/mvp-example). It also presents how to use lists (or tables) on the view, or how to properly handle modal dialogs in this model. It is built with the gwt-light framework and the standard GWT Places. It also shows how to perform a kind of integration testing in the JVM, instantiating Presenters and Models in the JVM, and invoking the actual RPC implementations.
