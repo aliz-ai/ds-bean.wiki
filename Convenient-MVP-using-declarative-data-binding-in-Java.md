@@ -107,7 +107,7 @@ Thus, the class [ShadowForm](https://github.com/Doctusoft/gwt-light/blob/master/
 ```java
 new LightTextbox("#entityName").bind(NewEntityModalDialogPresenter.form.wrap(bindOnPresenter().get(NewEntityModalDialogPresenter._dto).get(TestEntityDTO._name)));
 ```
-To the UI components' side it reflects the user edited value, but only forwards it to the actual model, if the form is committed. If the model changes in the meantime, it overwrites user edited value. If the form is cancelled, the user edited value is deleted, the model remains intact, and the ui component is also restored to the original value in the model.
+To the UI components' side it reflects the user edited value, but only forwards it to the actual model if the form is committed. If the model changes in the meantime, it overwrites user edited value. If the form is cancelled, the user edited value is deleted, the model remains intact, and the ui component is also restored to the original value in the model.
 
 ## Validation
 Components in JSF forms can have declarative validation rules. Though they have some limitations, they can be really expressive in most cases. The bindings described above can be easily extended to support validators (as they support converters), even the standard Java Bean Validation, but we're not there yet (actually there was no serious need).
