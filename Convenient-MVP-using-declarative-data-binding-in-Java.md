@@ -39,3 +39,15 @@ The tooling to automatically generate property and method literals does not rely
 
 # More Examples
 A more complex example is available in the project [mvp-example](https://github.com/Doctusoft/gwt-light/tree/master/mvp-example). It also presents how to use lists (or tables) on the view, or how to properly handle modal dialogs in this model. It is built with the gwt-light framework and the standard GWT Places. It also shows how to perform a kind of integration testing in the JVM, instantiating Presenters and Models in the JVM, and invoking the actual RPC implementations.
+
+#Application architecture
+So what happens between presenters? Presenters should not have direct references to each other.
+
+## Wiring
+To get reference to specific objects, you can use either a Dependency Injection framework, like Guice (you can use Gin with GWT), or use the omnipotent ClientFactory interface as proposed in the GWT MVP tutorial.
+
+## Talking to other pages
+* To navigate to another page, use either a direct a[href] link (that can be opened in a new tab), or if the navigation is the result of a computation (eg. navigating to a result page after saving an entity) then use the PlaceController in the Presenter method (`clientFactory.getPlaceController().goTo(new OtherPlace())`)
+* To pass data to other presenters, you should consider making that data the parameter of the place associated with that presenter. For example after creating a new entity, when you've already have the id of the new entity, just go to `new ViewEntityPlace(entityId)`. If that data is not the parameter of the Place, then you should make it somehow _contextual_.
+* You can have data that would normally be @SessionScoped on the server side. On the client side, you can declare them as @Singletons (either with Gin, or with the ClientFactory), and use them like: `clientFactory.getUserData().getUserEmailAddress()`
+* Tbere can be events that affect multiple presenters. Normally all Presenters are Activites (Activites are those who are activated by navigating to Places),
