@@ -87,7 +87,7 @@ NewEntityModalDialogPresenter dialogPresenter = new NewEntityModalDialogPresente
 };
 ```
 
-See these examples working the [example](http://gwt-light-mvp-example.appspot.com/#ListPlace:null)
+See these examples [working](http://gwt-light-mvp-example.appspot.com/#ListPlace:null)
 
 # More on Bindings
 
