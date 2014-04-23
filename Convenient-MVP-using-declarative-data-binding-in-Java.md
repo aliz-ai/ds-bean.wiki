@@ -88,6 +88,8 @@ NewEntityModalDialogPresenter dialogPresenter = new NewEntityModalDialogPresente
 See these examples working the [example](http://gwt-light-mvp-example.appspot.com/#ListPlace:null)
 
 # More on Bindings
+
+## Conversion
 If you have an `int` property on the model for example that should be edited through a TextField, then you have to convert the values vice-versa. To achieve this, the binding builder supports a `convert` method.
 
 ```java
@@ -97,3 +99,15 @@ textField.bind(Bindings.obs(model).get(Model._intProperty).convert(new IntString
 Note that this introduces more "complexity" to the ViewImpl class. If we want to be really strict, this conversion should also reside in the testable Presenter.
 
 Also note that the Models you use are ViewModels and not Business Domain Models, so you are free and advised to introduce any classes and fields that help you make the ViewImpls dumb.
+
+## Forms
+Edit components bound to data automatically propagate user input to the model. This might not be desirable, because for example in the mentioned [list example](http://gwt-light-mvp-example.appspot.com/#ListPlace:null), editing a row binds directly to the object in the list. If the edit dialog is cancelled, all previous values should be 'restored'.
+
+Thus, the class [ShadowForm](https://github.com/Doctusoft/gwt-light/blob/master/gwt-light/src/main/java/com/doctusoft/gwt/light/ShadowForm.java) is introduced (this will probably soon be moved to ds-bean). It can wrap specific bindings:
+```java
+new LightTextbox("#entityName").bind(NewEntityModalDialogPresenter.form.wrap(bindOnPresenter().get(NewEntityModalDialogPresenter._dto).get(TestEntityDTO._name)));
+```
+To the UI components' side it reflects the user edited value, but only forwards it to the actual model, if the form is committed. If the model changes in the meantime, it overwrites user edited value. If the form is cancelled, the user edited value is deleted, the model remains intact, and the ui component is also restored to the original value in the model.
+
+## Validation
+Components in JSF forms can have declarative validation rules. Though they have some limitations, they can be really expressive in most cases. The bindings described above can be easily extended to support validators (as they support converters), even the standard Java Bean Validation, but we're not there yet (actually there was no serious need).
