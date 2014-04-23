@@ -102,6 +102,8 @@ Note that this introduces more "complexity" to the ViewImpl class. If we want to
 
 Also note that the Models you use are ViewModels and not Business Domain Models, so you are free and advised to introduce any classes and fields that help you make the ViewImpls dumb.
 
+Standard converters are not yet provided by the ds-bean-binding project, we're still standardizing things (and Converters are also @Beta in guava, so we might as well switch to that).
+
 ## Forms
 Edit components bound to data automatically propagate user input to the model. This might not be desirable, because for example in the mentioned [list example](http://gwt-light-mvp-example.appspot.com/#ListPlace:null), editing a row binds directly to the object in the list. If the edit dialog is cancelled, all previous values should be 'restored'.
 
