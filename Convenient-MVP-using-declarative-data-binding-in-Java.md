@@ -94,4 +94,6 @@ If you have an `int` property on the model for example that should be edited thr
 textField.bind(Bindings.obs(model).get(Model._intProperty).convert(new IntStringConverter()))
 ```
 
-Note that this introduces more "complexity" to the ViewImpl class. If we want to be really strict
+Note that this introduces more "complexity" to the ViewImpl class. If we want to be really strict, this conversion should also reside in the testable Presenter.
+
+Also note that the Models you use are ViewModels and not Business Domain Models, so you are free and advised to introduce any classes and fields that help you make the ViewImpls dumb.
