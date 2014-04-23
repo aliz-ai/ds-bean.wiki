@@ -105,7 +105,7 @@ Also note that the Models you use are ViewModels and not Business Domain Models,
 Standard converters are not yet provided by the ds-bean-binding project, we're still standardizing things (and Converters are also @Beta in guava, so we might as well switch to that).
 
 ## Forms
-Edit components bound to data automatically propagate user input to the model. This might not be desirable, because for example in the mentioned [list example](http://gwt-light-mvp-example.appspot.com/#ListPlace:null), editing a row binds directly to the object in the list. If the edit dialog is cancelled, all previous values should be 'restored'.
+Edit components bound to data automatically propagate user input to the model. This might not be always desirable, because for example in the mentioned [list example](http://gwt-light-mvp-example.appspot.com/#ListPlace:null), editing a row binds directly to the object in the list. If the edit dialog is cancelled, all previous values should be 'restored'.
 
 Thus, the class [ShadowForm](https://github.com/Doctusoft/gwt-light/blob/master/gwt-light/src/main/java/com/doctusoft/gwt/light/ShadowForm.java) is introduced (this will probably soon be moved to ds-bean). It can wrap specific bindings:
 ```java
