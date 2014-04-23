@@ -111,3 +111,18 @@ To the UI components' side it reflects the user edited value, but only forwards 
 
 ## Validation
 Components in JSF forms can have declarative validation rules. Though they have some limitations, they can be really expressive in most cases. The bindings described above can be easily extended to support validators (as they support converters), even the standard Java Bean Validation, but we're not there yet (actually there was no serious need).
+
+## Binding UI component properties
+View implementations will be easy to write and maintain if the UI components are properly prepared. The basic components in the gwt-light library provide examples of doing so.
+Let's take [AbstractLightLabel](https://github.com/Doctusoft/gwt-light/blob/master/gwt-light/src/main/java/com/doctusoft/gwt/light/AbstractLightLabel.java) as an example. It declares it's own model:
+```java
+	@ObservableAttribute(staticField=false)
+	private String text;
+```
+And a fluent binding method:
+```java
+	public Actual bindText(final ValueBinding<String> binding) {
+		Bindings.bind(binding, Bindings.on(this).get((com.doctusoft.common.core.bean.ObservableAttribute)_text));
+		return (Actual) this;
+	}
+```
