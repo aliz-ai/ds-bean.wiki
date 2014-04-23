@@ -2,7 +2,7 @@ At Doctusoft, we first created [type-safe property literals](https://github.com/
 
 # Overview
 
-The main idea is that actual classes imlementing the view should be as dumb as possible. All logic should reside in the Presenter classes (those are most of the times the Activities themselves). It's also convenient if the Presenter is also a Model, thought it's not necessary, and sometimes better to avoid. The Model should be simple POJO data storage classes, with absolutely no logic. The Presenter can contain logic that operates on the Model and interact with other components (services).
+The main idea is that actual classes imlementing the view should be as dumb as possible. All logic should reside in the Presenter classes (those are most of the times the Activities themselves). It's also convenient if the Presenter is also a Model, thought it's not necessary, and sometimes better to avoid. The Model should be simple POJO data storage classes, with absolutely no logic. The Presenter contains logic that operates on the Model and interact with other components (services).
 
 ![Architecture overview](https://docs.google.com/drawings/d/14F7tBxmbElK0gG1NCccLOWTe91iL_KLVdVl5d7LtcT0/pub?w=630&h=451)
 
