@@ -58,3 +58,40 @@ To access data, use DAO or service interfaces, and use only these interfaces fro
 When using GWT, don't use GWT.create in the Presenters, because that won't work in the JVM. Anything you would create with GWT.create should be injected or accessed through the ClientFactory. Don't use Window.alert, Window.confirm, or anything like that (well, don't use them anyway in a web application).
 
 Accessing these stuff through interfaces makes clever semi-integration tests also possible. You can instantiate your presenters and models in the JVM, along with the RPC services, only mocking the database. This way you can write tests that are almost like Selenium test, but they run a lot faster, and can check most parts of your code (and remember that ViewImpl classes are dumb as possible anyway). See [TestListPage](https://github.com/Doctusoft/gwt-light/blob/master/mvp-example/src/test/java/com/doctusoft/gwt/light/list/TestListPage.java) for example from the mvp-example project.
+
+# Nested Presenters
+There can be more complex pages, where the situation is not as clear as having a single ViewImpl and a single Presenter. A page can have one or more reusable parts. One example for this is having a reusable modal dialog. The golden rule here is also that the Presenter should only work with the presenter, and the ViewImpl should only bind to the Model and Presenter.
+
+An example of this is presenting an edit dialog for an entity:
+```java
+NewEntityModalDialogPresenter dialogPresenter = new NewEntityModalDialogPresenter();
+dialogPresenter.setDto(dto);
+clientFactory.getNewEntityModalDialog().setPresenter(dialogPresenter);
+dialogPresenter.setVisible(true);
+```
+
+If you want to bind to events from the modal dialog, the ViewImpl of the dialog should still bind only to the Presenter of the dialog, no other presenters. You can either use callbacks, or create an inline subclass of the reused presenter:
+
+```java
+NewEntityModalDialogPresenter dialogPresenter = new NewEntityModalDialogPresenter() {
+  @Override
+  public void save() {
+    super.save();
+    TestEntityDTO dto = getDto();
+    dto.setId(++ idSeries);
+    testEntities.add(dto);
+    testService.itemAdded(dto, new EmtpyCallback<Void>());
+  }
+};
+```
+
+See these examples working the [example](http://gwt-light-mvp-example.appspot.com/#ListPlace:null)
+
+# More on Bindings
+If you have an `int` property on the model for example that should be edited through a TextField, then you have to convert the values vice-versa. To achieve this, the binding builder supports a `convert` method.
+
+```java
+textField.bind(Bindings.obs(model).get(Model._intProperty).convert(new IntStringConverter()))
+```
+
+Note that this introduces more "complexity" to the ViewImpl class. If we want to be really strict
