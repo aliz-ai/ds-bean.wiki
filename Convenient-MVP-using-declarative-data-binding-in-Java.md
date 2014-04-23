@@ -118,7 +118,7 @@ Components in JSF forms can have declarative validation rules. Though they have 
 
 ## Binding UI component properties
 View implementations will be easy to write and maintain if the UI components are properly prepared. The basic components in the gwt-light library provide examples of doing so.
-Let's take [AbstractLightLabel](https://github.com/Doctusoft/gwt-light/blob/master/gwt-light/src/main/java/com/doctusoft/gwt/light/AbstractLightLabel.java) as an example. It declares it's own model:
+Let's take [AbstractLightLabel](https://github.com/Doctusoft/gwt-light/blob/master/gwt-light/src/main/java/com/doctusoft/gwt/light/AbstractLightLabel.java) as an example. It declares its own model:
 ```java
 	@ObservableAttribute(staticField=false)
 	private String text;
