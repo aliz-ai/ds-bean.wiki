@@ -46,7 +46,7 @@ You can see it working online [here](http://gwt-light-mvp-example.appspot.com/).
 So what happens between presenters? Presenters should not have direct references to each other.
 
 ## Wiring
-To get reference to specific objects, you can use either a Dependency Injection framework, like Guice (you can use Gin with GWT), or use the omnipotent ClientFactory interface as proposed in the GWT MVP tutorial.
+To get reference to specific objects, you can use either a Dependency Injection framework like Guice (you can use Gin with GWT) or use an omnipotent ClientFactory interface as proposed in the GWT MVP tutorial.
 
 ## Talking to other pages
 * To navigate to another page, use either a direct a[href] link (that can be opened in a new tab), or if the navigation is the result of a computation (eg. navigating to a result page after saving an entity) then use the PlaceController in the Presenter method (`clientFactory.getPlaceController().goTo(new OtherPlace())`)
