@@ -126,3 +126,29 @@ And a fluent binding method:
 		return (Actual) this;
 	}
 ```
+To make the view actually reflect the model, a listener is added to the property on the component:
+```java
+	_text.addChangeListener(this, new ValueChangeListener<String>() {
+			@Override
+			public void valueChanged(String newValue) {
+				root.html(newValue);
+			}
+		});
+```
+This code example uses gwt-jquery to modify the DOM, this part can be different with your widgetset of choice.
+
+[LightTextbox](https://github.com/Doctusoft/gwt-light/blob/master/gwt-light/src/main/java/com/doctusoft/gwt/light/LightTextbox.java) shows how to react to user input:
+
+```java
+root.change(new EventHandler() {
+			@Override
+			public void eventComplete(JQEvent event, JQuery currentJQuery) {
+				setText(root.val());
+			}
+		});
+```
+This also relies on gwt-jquery to add the event handler, but the essence is simply that you change the value of the model in the component, and that change will be propagated automatically to anything it was previously bound to.
+
+So the basic technique is to have the model reflected in your UI components and use their setters and change listeners.
+
+We'll provide some examples on how to bind data to standard GWT or Vaadin components.
