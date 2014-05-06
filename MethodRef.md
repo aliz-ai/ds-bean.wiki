@@ -16,10 +16,9 @@ public class SomeClass {
 }
 ```
 
-Will generate:
+Will generate this field in the SomeClass_ descriptor  class
 ```java
     public static final ClassMethodReference1<SomeClass, String, Integer> __someMethod = ...;
-    public final ObjectMethodReference1<SomeClass, String, Integer> _someMethod = __someMethod.on(this);
 ```
 
 ##Event binding
