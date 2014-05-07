@@ -1,5 +1,8 @@
 # Release notes
 
+## 0.2.3
+* support for [ModelObject](https://github.com/Doctusoft/ds-bean/wiki/ModelObject)
+
 ## 0.2.2
 * Some more fixes for generic classes
 
