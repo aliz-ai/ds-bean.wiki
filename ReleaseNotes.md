@@ -4,7 +4,8 @@
 * Some more fixes for generic classes
 
 ## 0.2.1
-* Property made Serializable
+* Property classes made Serializable
+* updated to lombok-ds-0.2.1
 
 ## 0.2.0 Major release
 * Attribute renamed to Property, ObservableAttribute to ObservableProperty respectively, and the packages changed too.
