@@ -1,5 +1,8 @@
 # Release notes
 
+## 0.2.4
+* ModelObject generation fixed for class hierarchies with abstract base classes without observable properties
+
 ## 0.2.3
 * support for [ModelObject](https://github.com/Doctusoft/ds-bean/wiki/ModelObject)
 
