@@ -2,9 +2,7 @@ Method Literals cover the most basic use-cases where otherwise Java 8 lambdas wo
 
 ##Method Literals
 
-If a method 'example' is annotated with the @MethodRef annotation, a static field '__example' will be generated on the class, of type [ClassMethodReference](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/common/core/bean/ClassMethodReference.java). There's a public apply method on this class that invokes the method given the target object and parameters. It does not rely on reflection, so it's fast and works with GWT.
-
-Another, non-static field '_example' will be generated of type [ObjectMethodReference](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/common/core/bean/ObjectMethodReference.java) that already holds the target object, so it's apply method only takes the invoke parameters.
+If a method 'example' is annotated with the @MethodRef annotation, a static field '__example' will be generated on the descriptor class (the same name with a trailing underscore), of type [ClassMethodReference](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/common/core/bean/ClassMethodReference.java). There's a public apply method on this class that invokes the method given the target object and parameters. It does not rely on reflection, so it's fast and works with GWT.
 
 To provide type-safety over the arguments as well, classes like ClassMethodRefernce0<Cls, ReturnType> for zero-argument methods, ClassMethodReference1<Cls, ReturnType, Param0> and so on are there, and similarly ObjectMethodReference0, ObjectMethodReference1.
 
@@ -16,7 +14,7 @@ public class SomeClass {
 }
 ```
 
-Will generate this field in the SomeClass_ descriptor  class
+Will generate this field in the SomeClass_ descriptor class
 ```java
     public static final ClassMethodReference1<SomeClass, String, Integer> __someMethod = ...;
 ```
@@ -26,9 +24,7 @@ As neither lambdas, neither delegates or events were present prior to Java 8, UI
 
 When using AWT/Swing or GWT, you can simplify using listeners, for example:
 ```java
-    button.addClickHandler(click(this._save));
-    // or better
-    button.addClickHandler(click(presenter._save));
+    button.addClickHandler(click(MyPresenter_.__save));
 ```
 All you have to implement is a click method (that can be statically imported) that wraps the method reference to the event listener interface you use (this case is automatically coverred in Java 8, but we can't achieve this ease with code generation).
 
@@ -37,7 +33,7 @@ All you have to implement is a click method (that can be statically imported) th
 		return new ClickHandler() {
 			@Override
 			public void onClick(ClickEvent event) {
-				methodRef.invoke();
+				methodRef.apply(presenter);
 			}
 		};
 	}
