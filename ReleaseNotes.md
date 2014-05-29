@@ -1,5 +1,15 @@
 # Release notes
 
+## 0.2.7
+* Annotation processor moved to another package, and dependencies cleaned up a bit, to make strict mode gwt compilation work
+* APT fixed for nested classes
+* failover for null values in chained bindings fixed
+* ListBindingListener added
+
+## 0.2.5
+* EmptyEventHandler (used by various ds-bean based UI frameworks) is added here
+* Bindings.from added
+
 ## 0.2.4
 * ModelObject generation fixed for class hierarchies with abstract base classes without observable properties
 
