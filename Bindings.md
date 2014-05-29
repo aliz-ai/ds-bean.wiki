@@ -38,7 +38,7 @@ To create an observable binding, you have to start with Bindings.obs instead of 
 This uses a special [ObservableChainedValueBindingBuilder](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/main/java/com/doctusoft/common/core/bean/binding/observable/ObservableChainedValueBindingBuilder.java) in the background.
 
 ##Data Structures
-When implementing various UI tooling, [dsweb](https://github.com/Doctusoft/dsweb) for example, reacting to simple attribute changes is not sufficient to cover all our binding needs. A simple example is a table or list on the UI. Thus, three most commonly used utility classes are introduced: `ObservableList`, `ObservableSet` and `ObservableMap`. You can attach _insert _and _remove _listeners to these objects, so you can react to more fine grained data change events.
+When implementing various UI tooling, [dsweb](https://github.com/Doctusoft/dsweb) for example, reacting to simple attribute changes is not sufficient to cover all our binding needs. A simple example is a table or list on the UI. Thus, three most commonly used utility classes are introduced: `ObservableList`, `ObservableSet` and `ObservableMap`. You can attach _insert_ and _remove_ listeners to these objects, so you can react to more fine grained data change events.
 
 When you bind a list widget to an ObservableList on your presenter for example, you have to listen to two kinds of events: either elements are added to or removed from the list, or the entire list instance changes. If the entire list instance changes, you have to unregister previous listeners and attach listeners to the new one. To faciliate this task, you can you the `ListBindingListener` class:
 
