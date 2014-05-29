@@ -13,9 +13,9 @@ public interface ValueBinding<T>  {
 If you're a bit familiar with EL expressions most commonly known from JSF, you remember that you usually bind an input field to #{personBacking.personDto.firstName} for example. When using MVP you'd write #{personPresenter.personDto.firstName}. To create a binding like that, you write:
 ```java
     Bindings.on(this)
-        .get(PersonViewImpl._presenter)
-        .get(PersonPresenter._personDto)
-        .get(PersonDto._firstName);
+        .get(PersonViewImpl_._presenter)
+        .get(PersonPresenter_._personDto)
+        .get(PersonDto_._firstName);
 ```
 This will create a ValueBinding<String> instance. This can be wrapped to be an EL ValueBinding and passed to any JSF UIData component, or bound to your GWT Label or Textbox component for example. The chained expression uses a [ValueBindingBuilder](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/main/java/com/doctusoft/common/core/bean/binding/ValueBindingBuilder.java) in the background. Currently it only supports simple property access and conversions (see below), but it can be easily extended to provide list index or map key access for example, or anything you need in your project.
 
@@ -31,8 +31,8 @@ To create an observable binding, you have to start with Bindings.obs instead of 
 
 ```java
     Bindings.obs(this)
-        .get(PersonViewImpl._presenter)
-        .get(PersonPresenter._personDto)
-        .get(PersonDto._firstName);
+        .get(PersonViewImpl_._presenter)
+        .get(PersonPresenter_._personDto)
+        .get(PersonDto_._firstName);
 ```
 This uses a special [ObservableChainedValueBindingBuilder](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/main/java/com/doctusoft/common/core/bean/binding/observable/ObservableChainedValueBindingBuilder.java) in the background.
