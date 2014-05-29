@@ -1,4 +1,4 @@
-Along with type-safe queries (our framework for that is not yet to be released) the second most common motivation for Property Literals are type-safe Bindings. You can use these bindings when [creating JSF views from Java code](http://java.dzone.com/articles/creating-jsf-pages-pure-java), or when implementing a Model-View-Presenter pattern in GWT for example.
+Along with type-safe queries (our framework for that is not yet to be released) the second most common motivation for Property Literals are type-safe Bindings. You can use these bindings when [creating JSF views from Java code](http://java.dzone.com/articles/creating-jsf-pages-pure-java), or when implementing a Model-View-Presenter pattern in GWT for example. The JSF tooling is now made public as [jsf-builder](https://github.com/Doctusoft/jsf-builder)
 
 ##Bindings
 
