@@ -36,3 +36,20 @@ To create an observable binding, you have to start with Bindings.obs instead of 
         .get(PersonDto_._firstName);
 ```
 This uses a special [ObservableChainedValueBindingBuilder](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/main/java/com/doctusoft/common/core/bean/binding/observable/ObservableChainedValueBindingBuilder.java) in the background.
+
+##Data Structures
+When implementing various UI tooling, [dsweb](https://github.com/Doctusoft/dsweb) for example, reacting to simple attribute changes is not sufficient to cover all our binding needs. A simple example is a table or list on the UI. Thus, three most commonly used utility classes are introduced: `ObservableList`, `ObservableSet` and `ObservableMap`. You can attach _insert _and _remove _listeners to these objects, so you can react to more fine grained data change events.
+
+When you bind a list widget to an ObservableList on your presenter for example, you have to listen to two kinds of events: either elements are added to or removed from the list, or the entire list instance changes. If the entire list instance changes, you have to unregister previous listeners and attach listeners to the new one. To faciliate this task, you can you the `ListBindingListener` class:
+
+```java
+new ListBindingListener(observableListBinding) {
+    public void inserted(ObservableList<T> list, int index, T element) {
+        // TODO handle item insertion
+    }    
+    public void removed(ObservableList<T> list, int index, T element) {
+        // TODO handle item deletion
+    }
+}
+```
+If the entire list changes, it will be translated to single remove and insert events. This is of course not the most efficient in some cases.
