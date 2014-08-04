@@ -53,3 +53,14 @@ new ListBindingListener(observableListBinding) {
 }
 ```
 If the entire list changes, it will be translated to single remove and insert events. This is of course not the most efficient in some cases.
+
+##Using with GWT RPC
+Automatic change propagation uses lombok generated fields of type PropertyListeners. It is not transient by default, but they are not GWT serializable. If you pass a DTO (a.k.a Value Object) that has observable properties through a GWT interface, you basically don't want the binding event listeners to be marshalled too. To prevent GWT from trying to serialize event listeners, include
+
+```xml
+		<dependency>
+			<groupId>com.doctusoft</groupId>
+			<artifactId>ds-bean-gwt</artifactId>
+		</dependency>
+```
+this dependency to your project. This has custom field serializers that will not transfer any data for PropertyListeners and will transfer ObservableList-s as simple ArrayLists.
