@@ -72,3 +72,6 @@ Ds-bean-apt actually needs only three jars in the factory path to work properly:
 * ds-bean
 * ds-bean-apt
 * guava (16.0.1 is fine)
+
+#### Objects with observable properties won't pass through GWT RPC
+Yes, you need custom field serializes to prevent binding event listeners from being marshalled by GWT RPC. See [using with GWT RPC](https://github.com/Doctusoft/ds-bean/wiki/Bindings#using-with-gwt-rpc)
