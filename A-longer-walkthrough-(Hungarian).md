@@ -108,3 +108,30 @@ Akkor a következőképpen iratkozhatunk fel az adott person objektum változás
     });
     person.setName("hello world");    // prints: "value changed to: hello world"
 ```
+Hogy ez miért jó? Jelenleg elterjedten a dsweb-en és a synchronic-ban használjuk. Alapból önálló felhasználása valószínűleg nem nagyon lesz, hanem csak keretrendszerekben használjuk fel, de dsweb-ben írt webes alkalmazások esetén akár még az alkalmazásunk kódjában is előfordulhat, hogy valamilyen változásra így kívánunk figyelni.
+
+A legfontosabb erre épülő tooling azonban az adatkötés.
+
+# Adatkötések
+Az adatkötéseket először egyébként nem is Observable esetekre dolgoztuk ki. Aki használt JSF-et és esetleg a [jsf-builder](https://github.com/Doctusoft/jsf-builder)-t, az egyébként is találkozhatott vele.
+
+Az adatkötés fő motivációja például egy olyan Model-View-Presenter architektúrában készített oldal, ahol a presenteren levő Person entitást szerkesztjük. Ilyenkor, amikor betöltjük a Person példányt a presenterben, akkor a nézeten levő TextField-nek átadjuk, hogy mi épp a person neve. Aztán a mentés gombra kattintva a TextField értékét elkérjük, és beírjuk a Person.name property-be, majd ezt küldjük le a backendnek mentésre.
+
+Az egészet azonban megközelíthetjük úgy is, hogy azt az adatot, hogy az adott beíró mezót a presenter-en levő person entitás name mezőjébe akarjuk írni, becsomagoljuk egy olyan egységbe, amelyen csak getValue és setValue metódusok vannak, és ezeket kezeli a TextField. Ez az egység lesz egy [ValueBinding](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/main/java/com/doctusoft/bean/binding/ValueBinding.java) (amit amúgy talán helyesebb lenne ValueExpression-nek hívni). Ezt pedig megépíthetjük az alábbi módon a view-ban:
+```java
+    textField.setBinding(Bindings.on(this)
+        .get(PersonView_._presenter)
+        .get(PersonPresenter_._person)
+        .get(Person_._name));
+```
+Tehát megadjuk, hogy a nézet presenterén levő person entitás name propertyjét szerkeszti az adott textField.
+
+Ez eddig szép és jó, de kérdés, hogy az adott getValue és setValue metódusokat mikor hívja meg a TextField komponens?
+
+És itt jön jól a fenti ```ObservableProperty```, mert ennek segítségével nem kell explicit megadnunk, hogy mikor kell adatot olvasni. A TextField az [ObservableValueBinding](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/main/java/com/doctusoft/bean/binding/observable/ObservableValueBinding.java) segítségével fel tud iratkozni a változásokra.
+
+Bármikor, amikor a presenter új Person entitást olvas fel, a TextField frissíteni tudja az értékét. Amikor a felhasználó új éréket ír be, őneki csak a setValue-t kell meghívnia, és az értéke automatikusan a megfelelő helyre fog beíródni.
+
+A GWT-s alkalmazások további sajátossága, hogy mindannyiszor, amikor a person szerkesztő képernyőre navigálunk, a presenterből új példány jön létre. A nézetből viszont csak legelőször jön létre példány és az a későbbi navigációkkor is megmarad (ez fontos, mert a nézetek a HTML DOM-ot is módosítják, így elég költséges a létrehozásuk). Ezért tehát elvileg kezelnünk kell a nézetben, hogy amikor új Presenter kerül alá, akkor onnan ismét felolvassuk az adatokat, nehogy az előzőleg szerkesztett Person adatai maradjanak ott. Az ObservableValueBinding megvalósítása azonban olyan, hogy ha a láncban bárhol változás van, akkor értesíti a TextField-et: tehát ha új presenter kerül beállításra a view-n, akkor felolvassa az új presenter-en levő új Person-t, és annak a nevét, és ez kerül majd kiírásra.
+
+A View leírása ezért valamilyen szinten deklaratív marad: itt csak megadjuk, hogy mit akarunk az adott TextField-ben szerkeszteni, és a keretrendszer gondoskodik arról, hogy mindig a megfelelő adat legyen ott.
