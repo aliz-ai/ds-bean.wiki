@@ -128,6 +128,8 @@ Tehát megadjuk, hogy a nézet presenterén levő person entitás name propertyj
 
 Ez eddig szép és jó, de kérdés, hogy az adott getValue és setValue metódusokat mikor hívja meg a TextField komponens?
 
+## Automatikus propagáció
+
 És itt jön jól a fenti ```ObservableProperty```, mert ennek segítségével nem kell explicit megadnunk, hogy mikor kell adatot olvasni. A TextField az [ObservableValueBinding](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/main/java/com/doctusoft/bean/binding/observable/ObservableValueBinding.java) segítségével fel tud iratkozni a változásokra.
 
 Bármikor, amikor a presenter új Person entitást olvas fel, a TextField frissíteni tudja az értékét. Amikor a felhasználó új éréket ír be, őneki csak a setValue-t kell meghívnia, és az értéke automatikusan a megfelelő helyre fog beíródni.
@@ -135,3 +137,48 @@ Bármikor, amikor a presenter új Person entitást olvas fel, a TextField friss�
 A GWT-s alkalmazások további sajátossága, hogy mindannyiszor, amikor a person szerkesztő képernyőre navigálunk, a presenterből új példány jön létre. A nézetből viszont csak legelőször jön létre példány és az a későbbi navigációkkor is megmarad (ez fontos, mert a nézetek a HTML DOM-ot is módosítják, így elég költséges a létrehozásuk). Ezért tehát elvileg kezelnünk kell a nézetben, hogy amikor új Presenter kerül alá, akkor onnan ismét felolvassuk az adatokat, nehogy az előzőleg szerkesztett Person adatai maradjanak ott. Az ObservableValueBinding megvalósítása azonban olyan, hogy ha a láncban bárhol változás van, akkor értesíti a TextField-et: tehát ha új presenter kerül beállításra a view-n, akkor felolvassa az új presenter-en levő új Person-t, és annak a nevét, és ez kerül majd kiírásra.
 
 A View leírása ezért valamilyen szinten deklaratív marad: itt csak megadjuk, hogy mit akarunk az adott TextField-ben szerkeszteni, és a keretrendszer gondoskodik arról, hogy mindig a megfelelő adat legyen ott.
+
+## Gyors példa
+Magunk is kipróbálhatjuk, legyen például egy egyszerű [TestBean](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean-binding/src/test/java/com/doctusoft/common/core/bean/binding/observable/TestBean.java)-ünk:
+
+```java
+@AllArgsConstructor
+public class TestBean {
+	
+	@ObservableProperty
+	private String stringValue;
+
+}
+```
+
+Majd az alábbi tesztet írhatjuk hozzá:
+
+```java
+@Test
+	public void testTwoWayBindingSingleAttribute() {
+		TestBean bean1 = new TestBean("abc");
+		TestBean bean2 = new TestBean("123");
+		// A bean2 (cél) stringValue-ját rákötjük a bean1 (forrás) stringValue-jára
+		BindingRegistration binding =
+                    Bindings.bind(
+                         Bindings.obs(bean1).get(TestBean_._stringValue),          
+                         Bindings.obs(bean2).get(TestBean_._stringValue));
+		// A célként megadott helyre azonnal beíródik a forrás értéke, de ezután a két oldal egyenértékű
+		assertEquals("abc", bean2.getStringValue());
+		// Ha a bean1-et megváltoztatjuk
+		bean1.setStringValue("changed");
+		// akkor megváltozik a bean2
+		assertEquals("changed", bean2.getStringValue());
+		// és fordítva is, ha a bean2-t változtatjuk
+		bean2.setStringValue("changed again");
+		// akkor megváltozik a bean1 is.
+		assertEquals("changed again", bean1.getStringValue());
+		// És ha meggondoljuk magunkat, akkor feloldhatjuk a kötést (bár ilyet szinte sosem szoktunk)
+		binding.unbind();
+		// ezután pedig már ismét külön-külön állítgathatjuk az értékeket.
+		bean1.setStringValue("bean1");
+		bean2.setStringValue("bean2");
+		assertEquals("bean1", bean1.getStringValue());
+		assertEquals("bean2", bean2.getStringValue());
+	}
+```
