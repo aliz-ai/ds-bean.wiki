@@ -102,14 +102,15 @@ public class Person {
 ```
 Akkor a következőképpen iratkozhatunk fel az adott person objektum változásaira:
 ```java
-    Person person = new Person();
-    Person_._name.addChangeListener(person, new ValueChangeListener<String>() {
-        @Override
-        public void valueChanged(String newValue) {
-            log.info("value changed to: " + newValue);
-        }
-    });
-    person.setName("hello world");    // prints: "value changed to: hello world"
+Person person = new Person();
+Person_._name.addChangeListener(person, new ValueChangeListener<String>() {
+    @Override
+    public void valueChanged(String newValue) {
+        log.info("value changed to: " + newValue);
+    }
+});
+person.setName("hello world");
+    // prints: "value changed to: hello world"
 ```
 Hogy ez miért jó? Jelenleg elterjedten a dsweb-en és a synchronic-ban használjuk. Alapból önálló felhasználása valószínűleg nem nagyon lesz, hanem csak keretrendszerekben használjuk fel, de dsweb-ben írt webes alkalmazások esetén akár még az alkalmazásunk kódjában is előfordulhat, hogy valamilyen változásra így kívánunk figyelni.
 
