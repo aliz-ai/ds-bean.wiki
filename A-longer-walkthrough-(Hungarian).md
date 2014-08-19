@@ -53,3 +53,5 @@ A mágia az ```idProperty.getValue(bean)```-nél történik. Az idProperty.getVa
 Ha a mappelésnél nem elég egy property lekérése, hanem még valamit konvertálni, számolni is akarunk, akkor érdemes a Guavás [Maps.uniqueIndex](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Maps.html#uniqueIndex(java.lang.Iterable, com.google.common.base.Function)) -et használnunk.
 
 Java 8-ban természetesen sokat egyszerűsödnek a dolgok, de addigis ilyen kis helper osztályokkal az eseteink nagy részét kényelmesen le tudjuk fedni, és a Java 8-ra átállás is egyszerűbb lesz.
+
+A fenti függvényt egyébként a [Properties](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/bean/Properties.java) utility gyűjtőoosztályon találjátok meg ```map``` néven.
