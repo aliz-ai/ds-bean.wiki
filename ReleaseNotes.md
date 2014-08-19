@@ -1,5 +1,24 @@
 # Release notes
 
+## 0.4.1
+* fixed BeanPropertyListeners for type hierarchies
+
+## 0.4.0
+* lazily initialized PropertyListeners
+* BeanPropertyListeners
+* ds-bean-gwt project to support GWT RPC
+
+## 0.3.2
+* memory footprint reduced
+* AnnotationProcess exceptions provide more details
+
+## 0.3.1
+* BidirectionalConvertingListBinder
+* ListChangeListener
+
+## 0.2.8
+* Most classes made serializable
+
 ## 0.2.7
 * Annotation processor moved to another package, and dependencies cleaned up a bit, to make strict mode gwt compilation work
 * APT fixed for nested classes
