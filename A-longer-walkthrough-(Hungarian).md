@@ -42,7 +42,9 @@ Ennek hatására egy ```Person_``` osztály fog generálódni, amelyen elérhet�
 
 A legelső felhasználása típusbiztos query írás volt, pl:
 ```
-   datastore.query(Person.class).filterAttribute(Person_._email).valueEquals("test@example.com");
+   datastore.query(Person.class)
+      .filterAttribute(Person_._email)
+         .valueEquals("test@example.com");
 ```
 Ennek az írásmódnak két fontos előnye van:
 * Ha a Person entitásra query-zünk, akkor nem írhatunk be véletlenül olyan mezőt, ami a person entitáson nincs, nem gépelhetjük el a nevét, hiszen egyrészt code completionnel írjuk be egyébként is, másrészt az Eclipse azonnal fordítási hibát jelez, ha valamit elírtunk, vagy véletlenül egy másik entitásra vonatkozó leírót tettünk ide.
