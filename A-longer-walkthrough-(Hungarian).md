@@ -71,4 +71,39 @@ Java 8-ban természetesen sokat egyszerűsödnek a dolgok, de addigis ilyen kis 
 A fenti függvényt egyébként a [Properties](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/bean/Properties.java) utility gyűjtőoosztályon találjátok meg ```map``` néven.
 
 # Method literalok
-Hasonlóképpen hiányzik Javából a method literal lehetőség. A Java 8 closure hasonló funkcionalitást ad, de nem egészen ezt, de Java 8 egy ideig még amúgysem lesz App Engine - GWT összeállításban.
+Hasonlóképpen hiányzik Javából a method literal lehetőség. A Java 8 closure hasonló funkcionalitást ad, de nem egészen ezt, de Java 8 egy ideig még amúgysem lesz App Engine - GWT összeállításban. Ezen literalokat elterjedten inkább csak a dsweb-ben használjuk, használatukra majd kitérünk ott. Röviden, a ```@MethodRef``` annotációt kell használnunk:
+```java
+public class MyPresenter {
+    @MethodRef
+    public void saveButtonClicked() {
+        // TODO
+    }
+}
+```
+Ennek hatására a ```MyPresenter_``` leíróban lesz egy ```MyPresenter_.__saveButtonClicked```, amely szintén típusbiztosan tükrözi a metódust, és a típusbiztonság a paraméterekre is kiterjed, amit a dsweb-ben jól ki is használunk.
+
+De most lépjünk tovább egy izgalmasabb témára.
+
+# ObservableProperty-k
+Elterjedt javascript alapú webes keretrendszerekben megtalálható automatikusa propagáló adatkötések ihlették a fent meglévő funkcionalitás további kiegészítését: mi lenne ha adott propertyk változásáról automatikusan értesülni tudnánk?
+
+Hogy ez megtörténhessen, egy csomó mágiát végzünk a háttérben. Röviden annyi, hogy a lombok-ds kiegészíti az adott osztályokat minden fieldhez egy listener-eket listáját tartalmazó mezővel, és a mező setterében meghívja a listenereket is, a mező beállítása után.
+
+Ha például ráírjuk a person osztályra, hogy:
+```java
+public class Person {
+    [...]
+    @ObservableProperty
+   private String name;
+}
+```
+Akkor a következőképpen iratkozhatunk fel az adott person objektum változásaira:
+```java
+    Person person = new Person();
+    Person_._name.addChangeListener(person, new ValueChangeListener<String>() {
+        @Override
+        public void valueChanged(String newValue) {
+            log.info("value changed to: " + newValue);
+        }
+    });
+```
