@@ -56,13 +56,14 @@ Ha már egyszer vannak ilyen literaljaink, akkor igen hamar nagyon hasznos segí
 
 Két típus paraméterünk lesz, egyrészt a Bean maga, másrészt az id-jának a típusa IdType. Az egyik bemeneti paraméterünk egy Iterable<Bean>, a másik pedig az, hogy melyik property az id. Ettől elvárjuk, hogy a Bean-en legyen, és hogy IdType típusú legyen, tehát ```Property<Bean, IdType>``` típusú paramétert várunk. A visszatérési érték pedig egy ```Map<IdType, Bean>``` lesz. Lássuk:
 ```java
-	public static <Bean, IdType> Map<IdType, Bean> map(Iterable<Bean> beans, Property<Bean, IdType> idProperty) {
-		Map<IdType, Bean> map = Maps.newHashMap();
-		for (Bean bean : beans) {
-			map.put(idProperty.getValue(bean), bean);
-		}
-		return map;
+public static <Bean, IdType> Map<IdType, Bean> map(Iterable<Bean> beans,
+                Property<Bean, IdType> idProperty) {
+	Map<IdType, Bean> map = Maps.newHashMap();
+	for (Bean bean : beans) {
+		map.put(idProperty.getValue(bean), bean);
 	}
+	return map;
+}
 ```
 A mágia az ```idProperty.getValue(bean)```-nél történik. Az idProperty.getValue végül egy bean.getId()-t fog hívni nekünk, de a lényeg, hogy erről itt nem kell tudnunk - ez a metódusunk lehet általános.
 
