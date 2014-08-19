@@ -94,7 +94,7 @@ Ha például ráírjuk a person osztályra, hogy:
 public class Person {
     [...]
     @ObservableProperty
-   private String name;
+    private String name;
 }
 ```
 Akkor a következőképpen iratkozhatunk fel az adott person objektum változásaira:
@@ -106,4 +106,5 @@ Akkor a következőképpen iratkozhatunk fel az adott person objektum változás
             log.info("value changed to: " + newValue);
         }
     });
+    person.setName("hello world");    // prints: "value changed to: hello world"
 ```
