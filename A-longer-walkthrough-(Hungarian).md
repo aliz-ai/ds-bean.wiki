@@ -24,6 +24,20 @@ Ilyesmi literalokat a Hibernate Criteria API is egy APT alapú metamodell gener�
 
 A [Property](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/bean/Property.java) interfész kb azt adja, amit a ```java.lang.reflect.Field``` is, csak kicsit a saját szánk íze szerint, másrészt a miénk GWT-ben is működik. Egyrészt fontos, hogy van két típusparamétere: az osztály amin van, és a típus amilyen típusú a property. Ezen osztályokat Class objektumként is vissza tudja adni, tehát futásidőben is fel tudjuk használni. Ezenkívül vissza tudja adni a mező nevét, és képes értéket beállítani és lekérdezni egy adott objektumról (amelynek a típusa ellenőrzött).
 
+## Használata
+Miután a projekten és az Eclipse-ben beállítottuk megfelelően a lombok-ds-t és a ds-bean-apt-t, osztályainkon elkezdhetjük elhelyezni a ```@Property``` annotációkat:
+```java
+@Getter @Setter
+public class Person {
+    @Property
+    private long id;
+
+    @Property
+    private String email;
+}
+```
+Ennek hatására egy ```Person_``` osztály fog generálódni, amelyen elérhető lesz két statikus mező: ```Person_._id``` és ```Person_._name```. Ezek forrása elérhető, és viszonylag érthető is, bátran bele lehet nézni, adott esetben debuggolni is!
+
 ## Adatbázislekérdezések
 
 A legelső felhasználása típusbiztos query írás volt, pl:
@@ -55,3 +69,6 @@ Ha a mappelésnél nem elég egy property lekérése, hanem még valamit konvert
 Java 8-ban természetesen sokat egyszerűsödnek a dolgok, de addigis ilyen kis helper osztályokkal az eseteink nagy részét kényelmesen le tudjuk fedni, és a Java 8-ra átállás is egyszerűbb lesz.
 
 A fenti függvényt egyébként a [Properties](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/bean/Properties.java) utility gyűjtőoosztályon találjátok meg ```map``` néven.
+
+# Method literalok
+Hasonlóképpen hiányzik Javából a method literal lehetőség. A Java 8 closure hasonló funkcionalitást ad, de nem egészen ezt, de Java 8 egy ideig még amúgysem lesz App Engine - GWT összeállításban.
