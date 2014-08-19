@@ -24,6 +24,8 @@ Ilyesmi literalokat a Hibernate Criteria API is egy APT alapú metamodell gener�
 
 A [Property](https://github.com/Doctusoft/ds-bean/blob/master/ds-bean/src/main/java/com/doctusoft/bean/Property.java) interfész kb azt adja, amit a ```java.lang.reflect.Field``` is, csak kicsit a saját szánk íze szerint, másrészt a miénk GWT-ben is működik. Egyrészt fontos, hogy van két típusparamétere: az osztály amin van, és a típus amilyen típusú a property. Ezen osztályokat Class objektumként is vissza tudja adni, tehát futásidőben is fel tudjuk használni. Ezenkívül vissza tudja adni a mező nevét, és képes értéket beállítani és lekérdezni egy adott objektumról (amelynek a típusa ellenőrzött).
 
+## Adatbázislekérdezések
+
 A legelső felhasználása típusbiztos query írás volt, pl:
 ```
    datastore.query(Person.class).filterAttribute(Person_._email).valueEquals("test@example.com");
@@ -31,3 +33,23 @@ A legelső felhasználása típusbiztos query írás volt, pl:
 Ennek az írásmódnak két fontos előnye van:
 * Ha a Person entitásra query-zünk, akkor nem írhatunk be véletlenül olyan mezőt, ami a person entitáson nincs, nem gépelhetjük el a nevét, hiszen egyrészt code completionnel írjuk be egyébként is, másrészt az Eclipse azonnal fordítási hibát jelez, ha valamit elírtunk, vagy véletlenül egy másik entitásra vonatkozó leírót tettünk ide.
 * a valueEquals hívásnak paraméterül csak olyan típusú értéket adhatunk, amely a Person_._email leíróban megkötött, jelen esetben pl String. Így még ezt sem írhatjuk el véletlenül.
+
+## Adatműveletek
+
+Ha már egyszer vannak ilyen literaljaink, akkor igen hamar nagyon hasznos segítséget adnak más helyeken is. Vegyünk például egy olyan esetet, ahol egy entitáslistát szeretnénk átalakítani egy Map-be úgy, hogy id alapján le tudjuk kérni az entitáspéldányokat, mert például valami adatösszefésülő algoritmusban szükségünk van rá.
+
+Két típus paraméterünk lesz, egyrészt a Bean maga, másrészt az id-jának a típusa IdType. Az egyik bemeneti paraméterünk egy Iterable<Bean>, a másik pedig az, hogy melyik property az id. Ettől elvárjuk, hogy a Bean-en legyen, és hogy IdType típusú legyen, tehát ```Property<Bean, IdType>``` típusú paramétert várunk. A visszatérési érték pedig egy ```Map<IdType, Bean>``` lesz. Lássuk:
+```java
+	public static <Bean, IdType> Map<IdType, Bean> map(Iterable<Bean> beans, Property<Bean, IdType> idProperty) {
+		Map<IdType, Bean> map = Maps.newHashMap();
+		for (Bean bean : beans) {
+			map.put(idProperty.getValue(bean), bean);
+		}
+		return map;
+	}
+```
+A mágia az ```idProperty.getValue(bean)```-nél történik. Az idProperty.getValue végül egy bean.getId()-t fog hívni nekünk, de a lényeg, hogy erről itt nem kell tudnunk - ez a metódusunk lehet általános.
+
+Ha a mappelésnél nem elég egy property lekérése, hanem még valamit konvertálni, számolni is akarunk, akkor érdemes a Guavás [Maps.uniqueIndex](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Maps.html#uniqueIndex(java.lang.Iterable, com.google.common.base.Function)) -et használnunk.
+
+Java 8-ban természetesen sokat egyszerűsödnek a dolgok, de addigis ilyen kis helper osztályokkal az eseteink nagy részét kényelmesen le tudjuk fedni, és a Java 8-ra átállás is egyszerűbb lesz.
