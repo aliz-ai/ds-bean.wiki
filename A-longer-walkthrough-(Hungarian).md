@@ -88,7 +88,7 @@ Ennek hatására a ```MyPresenter_``` leíróban lesz egy ```MyPresenter_.__save
 De most lépjünk tovább egy izgalmasabb témára.
 
 # ObservableProperty-k
-Elterjedt javascript alapú webes keretrendszerekben megtalálható automatikusa propagáló adatkötések ihlették a fent meglévő funkcionalitás további kiegészítését: mi lenne ha adott propertyk változásáról automatikusan értesülni tudnánk?
+Elterjedt javascript alapú webes keretrendszerekben megtalálható automatikusan propagáló adatkötések ihlették a fent meglévő funkcionalitás további kiegészítését: mi lenne ha adott propertyk változásáról automatikusan értesülni tudnánk?
 
 Hogy ez megtörténhessen, egy csomó mágiát végzünk a háttérben. Röviden annyi, hogy a lombok-ds kiegészíti az adott osztályokat minden fieldhez egy listener-eket listáját tartalmazó mezővel, és a mező setterében meghívja a listenereket is, a mező beállítása után.
 
