@@ -64,3 +64,19 @@ Automatic change propagation uses lombok generated fields of type PropertyListen
 		</dependency>
 ```
 this dependency to your project. This has custom field serializers that will not transfer any data for PropertyListeners and will transfer ObservableList-s as simple ArrayLists.
+
+##Using with Objectify or other frameworks
+When creating an appengine application you will probably also want to create @ObservableProperty-s on objectify entities. The problem with this is that objectify will try to persist the automatically generated PropertyListener fields also. To prevent objectify doing this, we have to put an @Ignore annotation on these fields.
+To provide a solution that will probably suit all later possible needs, lombok-ds will not generate these listener fields if they already exist. So in these special cases, you can manually declare the listener fields, and modify them as you need: you can put annotations on them or declare them transient. For example:
+
+```java
+public class MyEntity {
+    @ObservableProperty
+    private String name;
+
+    @Ignore
+    PropertyListeners<String> $$name$listeners;
+}
+```
+
+The listener type is PropertyListeners, the name is "$$" + fieldName + "$listeners" and the field is advised to be unitialized.
