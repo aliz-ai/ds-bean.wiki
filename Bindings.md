@@ -79,4 +79,4 @@ public class MyEntity {
 }
 ```
 
-The listener type is PropertyListeners, the name is "$$" + fieldName + "$listeners" and the field is advised to be unitialized.
+The listener type is PropertyListeners, the name is "$$" + fieldName + "$listeners" and the field is advised to be unitialized. It should have package or public visibility.
