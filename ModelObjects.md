@@ -13,3 +13,7 @@ public interface ModelObjectDescriptor<Bean> {
             BeanPropertyChangeListener<Bean> listener);
 }
 ```
+
+The list of ObservableProperties will contain all declared observable properties, including those from superclasses.
+
+Adding a BeanPropertyChange listener can be used to listen to all property changes of the given bean with one single listener, not having to add listeners to each individual property. This will also save you listener object instances, when your frameworks wants to know about every change anyway.
