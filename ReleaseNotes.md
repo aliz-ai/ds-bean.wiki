@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.4.4
+* bugfix release along with lombok-ds for https://github.com/Doctusoft/lombok/issues/4
+* ObservableMap and its listeners are now Serializable
+
+## 0.4.3 (including 0.4.2)
+* ParametricEventHandler moved here from dsweb
+* Handle @ObservableProperty and @Property annotation on types.
+
 ## 0.4.1
 * fixed BeanPropertyListeners for type hierarchies
 
