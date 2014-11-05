@@ -1,4 +1,6 @@
 # Release notes
+## 0.4.5
+* bugfix on ObservableMap, reated to https://github.com/Doctusoft/dsweb/issues/37
 
 ## 0.4.4
 * bugfix release along with lombok-ds for https://github.com/Doctusoft/lombok/issues/4
