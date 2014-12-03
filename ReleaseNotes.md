@@ -1,4 +1,13 @@
 # Release notes
+## 0.4.8
+* Fix on initial change progataion of two way bindings
+
+## 0.4.7
+* ObservableSet made properly Serializable
+
+## 0.4.6
+* minor enhancements on list binding helpers
+
 ## 0.4.5
 * bugfix on ObservableMap, reated to https://github.com/Doctusoft/dsweb/issues/37
 
