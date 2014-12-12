@@ -1,4 +1,8 @@
 # Release notes
+## 0.4.9
+* Fixed #7 - Collections.sort now work on ObservableLists, thought not advised
+* Fixed #6 - checked exceptions now get wrapped on method references
+
 ## 0.4.8
 * Fix on initial change progataion of two way bindings
 
