@@ -1,9 +1,11 @@
 # Release notes
 
 ## 0.4.10
+_2015.01.16_
 * PropertyObservingListBinding
 
 ## 0.4.9
+_2014.12.12_
 * Fixed #7 - Collections.sort now work on ObservableLists, thought not advised
 * Fixed #6 - checked exceptions now get wrapped on method references
 
