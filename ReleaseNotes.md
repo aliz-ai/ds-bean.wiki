@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.4.12
+_2015.03.26_
+* A bugfix in Bindings.bind
+(0.4.11 release failed)
+
 ## 0.4.10
 _2015.01.16_
 * PropertyObservingListBinding
